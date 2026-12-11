@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Verilog simulation & waveforms
+sim.out
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+
+# FPGA synthesis / place-and-route / bitstreams
+*.json
+!.vscode/*.json
+*.config
+*.bit
+*.svf
+*.asc
+*.rpt
+*.log

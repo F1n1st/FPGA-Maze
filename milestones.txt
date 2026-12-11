@@ -1,0 +1,48 @@
+FPGA & VERILOG ROADMAP: TOUCHSCREEN FLOOD-FILL ACCELERATOR
+Board: ULX3S (Lattice ECP5 LFE5U-85F + ESP32-WROVER-E) + Raspberry Pi Pico TFT Kit
+Toolchain: OSS CAD Suite (yosys, nextpnr-ecp5, ecppack, iverilog, verilator, gtkwave, openFPGALoader)
+================================================================================
+
+MILESTONE 1: VERILOG BASICS & FIRST HARDWARE BLINK (Weeks 1-2)
+  [ ] Complete HDLBits: Getting Started, Verilog Language, Combinational Logic
+      (https://hdlbits.01xz.net/)
+  [ ] Write and simulate a 4-bit counter in milestone1_basics/ using `make sim`
+  [ ] Inspect your first .vcd waveform in GTKWave (`make wave`) or VS Code WaveTrace
+  [ ] Build and flash a 1 Hz LED blinker onto your ULX3S (LFE5U-85F) via US1 port
+
+MILESTONE 2: MASTER FINITE STATE MACHINES (Weeks 3-4)
+  [ ] Complete HDLBits: Sequential Logic -> Finite State Machines
+  [ ] Build a button-controlled LED pattern FSM on the ULX3S (button debouncing + clock divider)
+  [ ] Design and simulate your 5-state maze controller FSM in milestone2_fsm/:
+      IDLE -> LOAD -> FLOOD -> BACKTRACK -> SEND
+
+MILESTONE 3: CONNECT PICO + TFT TOUCHSCREEN TO THE FPGA (Month 2)
+  [ ] On the Raspberry Pi Pico, draw a tappable 16x16 grid on the TFT touchscreen
+      (tap to toggle walls, start, and goal)
+  [ ] Write a UART or SPI receiver/transmitter in Verilog in milestone3_pico_link/
+  [ ] Wire Pico <-> ULX3S GPIO pins (both are 3.3V — connect TX/RX or SPI + shared GND)
+  [ ] Verify echoing a test grid between the Pico and FPGA
+
+MILESTONE 4: PARALLEL FLOOD-FILL HARDWARE ACCELERATOR (Months 3-4)
+  [ ] Build an 8x8 parallel 2D wavefront flood-fill module in milestone4_flood_fill/
+      (every cell checks all 4 neighbors simultaneously in 1 clock cycle)
+  [ ] Verify with a testbench in simulation before flashing
+  [ ] Scale up to 16x16 or 32x32 on the LFE5U-85F
+  [ ] Add a 32-bit hardware clock-cycle counter to time exact solve latency
+
+MILESTONE 5: LIVE BENCHMARK & INTERACTIVE MODE (Month 5)
+  [ ] Implement the same BFS flood-fill in C++ on the Raspberry Pi Pico
+  [ ] Display FPGA solve time vs. Pico CPU solve time live on the TFT touchscreen
+  [ ] (Optional) Turn it into a live game (draw walls to trap the pathfinder)
+      or add a Wi-Fi web controller using your onboard ESP32-WROVER-E
+
+MILESTONE 6: PORTFOLIO & COLLEGE-APP IMPACT (Month 6+)
+  [ ] Publish a clean GitHub repo (Verilog source, Pico code, diagram, benchmarks, 60s demo video)
+  [ ] Submit to a regional science fair (e.g., Synopsys Championship) or demo at your school club
+
+================================================================================
+VERILOG QUICK CHEAT SHEET
+  - module                  = a physical hardware block (ports are wires/pins)
+  - assign / always @(*)    = combinational logic (instant gates; use `=`)
+  - always @(posedge clk)   = sequential logic / flip-flops (clocked; use `<=`)
+  - FSM pattern             = `reg [N:0] state;` + `case (state)` on `posedge clk`

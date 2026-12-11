@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Verilog: Simulate (make sim)",
+      "type": "shell",
+      "command": "make sim SRC=${input:srcFile} TB=${input:tbFile}",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Verilog: Check ECP5 Synthesis (current file)",
+      "type": "shell",
+      "command": "make check SRC=${relativeFile} TOP=${fileBasenameNoExtension}",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Verilog: Open Waveform (GTKWave)",
+      "type": "shell",
+      "command": "make wave",
+      "problemMatcher": []
+    },
+    {
+      "label": "Verilog: Clean (make clean)",
+      "type": "shell",
+      "command": "make clean",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "srcFile",
+      "type": "promptString",
+      "description": "Path to Verilog module (e.g. milestone1_basics/counter.v)",
+      "default": "milestone1_basics/counter.v"
+    },
+    {
+      "id": "tbFile",
+      "type": "promptString",
+      "description": "Path to testbench (e.g. milestone1_basics/tb_counter.v)",
+      "default": "milestone1_basics/tb_counter.v"
+    }
+  ]
+}
